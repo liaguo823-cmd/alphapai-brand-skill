@@ -45,7 +45,7 @@ alphapai-brand-skill/
     │       ├── ppt/                           # 唯一官方 6 页海外 PPTX 母版（AlphaPai-Brand-Template.pptx）
     │       ├── pdf/                           # 方案三超紧凑页眉页脚 + 01~05 五版离线 HTML + v6 样张 PDF
     │       ├── email/                         # 海外邮件源码（templates.js / report-example.js / styles.css）
-    │       └── web/                           # 生成式 HTML 网站底部模板（alphapai-web-footer.html）+ 独立暗黑 ASCII Logo Hero 动效模板（alphapai-ascii-logo-hero.html）
+    │       └── web/                           # HTML 网站底部模板（alphapai-web-footer.html）、暗黑 ASCII Logo Hero（alphapai-ascii-logo-hero.html）、像素星尘深度滑块源码与演示（effort-slider/）
     └── alphapai-design/                       # PaiWork UI 高保真原型 + 真实组件还原 + PDF v6 严苛排版 Skill
         ├── SKILL.md
         ├── agents/openai.yaml                 # Codex 元信息配置

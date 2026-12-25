@@ -68,4 +68,4 @@
 - **等宽方括号眉标 × 无衬线/斜体衬线混排**：
   - 顶部统一小号大写等宽眉标（`[ SKILLS ]`、`[ MODELS ]`、`[ DATA ]`、`[ PLUGINS ]`、`[ SCHEDULED ]`）。
   - 大标题用 `Manrope` 无衬线 + 关键落点词切换 **`Source Serif 4 Italic` 斜体衬线**（浅底点缀 `#315F9E`，暗夜点缀纯白或暖杏金）。
-- **像素星尘滑块 & 明暗穿插 Bento 墙**：深黑胶囊滑块轨道用递增密度的白/冰蓝像素星尘表达 AI 深度（`Lite → Ultra → Frontier`）；全景总览以浅底为主穿插 `20%–30%` 暗夜情绪卡建立节奏。
+- **像素星尘滑块 & 明暗穿插 Bento 墙**：深黑胶囊滑块轨道用递增密度的白/冰蓝像素星尘表达 AI 深度（`Lite → Ultra → Frontier`，配欠阻尼弹簧物理与滑块速度果冻形变；完整 React/TS/CSS 源码与零依赖离线预览见同仓库 `skills/alphapai-brand/templates/web/effort-slider/`）；全景总览以浅底为主穿插 `20%–30%` 暗夜情绪卡建立节奏。

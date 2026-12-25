@@ -111,5 +111,5 @@ AlphaPai 旗舰暗黑科技首屏语言（官网 Hero、发布会页面、品牌
 - **无衬线 × 斜体衬线情绪混排**：陈述行用紧致无衬线（`Manrope`），关键词/落点词切换为**优雅斜体衬线（`Source Serif 4 Italic`）**，并按场景点缀品牌蓝（浅底如 *model.*）、暖杏金（暗夜晨光如 *before the bell.*）或纯白（暗夜多空如 *of the trade.*），兼顾科技理性与机构出版格调。
 
 ### 4.3 触感微控件与矩阵节奏
-- **像素星尘滑块（算力/深度控件）**：深黑胶囊轨道内用随档位加密的白色/冰蓝像素星尘光粒表达 AI 深度递增（如 `Lite → Ultra → Frontier`），配实心白圆滑块。
+- **像素星尘滑块（算力/深度控件）**：深黑胶囊轨道内用随档位加密的白色/冰蓝像素星尘光粒表达 AI 深度递增（如 `Lite → Ultra → Frontier`），配实心白圆果冻弹性滑块。**完整线上源码与零依赖可运行 HTML 演示已内置在 `templates/web/effort-slider/`**（`EffortSlider.tsx`、`EffortSlider.css`、`effortMotion.ts` 与纯 Vanilla JS 离线预览 `demo.html`）。
 - **明暗穿插 Bento 墙**：展示全景产品力时，以浅白冰蓝卡片为主体，穿插 `20%–30%` 暗夜情绪卡片形成明暗视觉节奏，统一圆角卡片与极柔扩散投影。

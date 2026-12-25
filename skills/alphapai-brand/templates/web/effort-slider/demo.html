@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlphaPai — Pixel Stardust Effort Slider (Standalone Demo)</title>
+  <style>
+    @font-face {
+      font-family: "Manrope";
+      font-weight: 400 800;
+      src: url("../../../assets/fonts/Manrope-Variable-Latin.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    :root {
+      --theme-blue-100: #315F9E;
+      --page-bg: #F5F7FA;
+      --card-bg: #FFFFFF;
+      --card-border: #E5E7EB;
+      --text-primary: #1F2329;
+      --text-gray: #646A73;
+    }
+
+    :root.dark {
+      --page-bg: #111111;
+      --card-bg: #1C1C1C;
+      --card-border: #2E2F34;
+      --text-primary: #F2F2F2;
+      --text-gray: #A1A1AA;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--page-bg);
+      color: var(--text-primary);
+      font-family: "Manrope", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-card {
+      width: 320px;
+      max-width: 100%;
+      padding: 18px 20px 16px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 32px rgba(20, 45, 79, 0.08);
+    }
+
+    .demo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .demo-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--theme-blue-100);
+    }
+
+    :root.dark .demo-title { color: #84A4CF; }
+
+    .demo-theme-btn {
+      height: 26px;
+      padding: 0 10px;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-gray);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Core AlphaPai Effort Slider Styles (from EffortSlider.css) */
+    .effort-slider {
+      --effort-heading-color: var(--text-primary);
+      --effort-label-color: var(--text-gray);
+      --effort-hue: 210;
+      --effort-color-strength: 100%;
+      --effort-selected-label-color: color-mix(in srgb, #52525b, hsl(var(--effort-hue) 75% 43%) var(--effort-color-strength));
+      --effort-track-background: #EAECEF;
+      --effort-thumb-border: #DEDEE3;
+      --effort-thumb-shadow: 0 1px 3px rgb(34 34 50 / 14%), 0 0 1px rgb(34 34 50 / 8%);
+      width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    :root.dark .effort-slider {
+      --effort-selected-label-color: color-mix(in srgb, #d4d4d8, hsl(var(--effort-hue) 75% 70%) var(--effort-color-strength));
+      --effort-track-background: #272727;
+      --effort-thumb-border: #E1E1E7;
+      --effort-thumb-shadow: 0 1px 4px rgb(0 0 0 / 30%), 0 0 1px rgb(0 0 0 / 12%);
+    }
+
+    .effort-slider__control {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 30px;
+      touch-action: none;
+      cursor: pointer;
+      isolation: isolate;
+    }
+
+    .effort-slider__track {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 15px;
+      background: var(--effort-track-background);
+    }
+
+    .effort-slider__fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 32px;
+      min-width: min(32px, 100%);
+      border-radius: inherit;
+      background: #E5E7EB;
+    }
+
+    .effort-slider__field {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .effort-slider__stops {
+      position: absolute;
+      z-index: 2;
+      inset: 0 16px;
+      pointer-events: none;
+    }
+
+    .effort-slider__stops > span {
+      position: absolute;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 22%);
+      transform: translate(-50%, -50%);
+    }
+
+    .effort-slider__stops > span:not(:first-child, :last-child) {
+      height: 14px;
+      border-radius: 2px;
+      background: rgb(255 255 255 / 28%);
+    }
+
+    .effort-slider__thumb {
+      position: absolute;
+      z-index: 3;
+      top: 2px;
+      left: 3px;
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--effort-thumb-border);
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: var(--effort-thumb-shadow);
+      transform-origin: center;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .effort-slider__labels {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .effort-slider__labels > button {
+      flex: 1 1 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--effort-label-color);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 18px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .effort-slider__labels > button:first-child { text-align: left; }
+    .effort-slider__labels > button:last-child { text-align: right; }
+    .effort-slider__labels > button[aria-pressed="true"] {
+      color: var(--effort-selected-label-color);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-card">
+    <div class="demo-top">
+      <span class="demo-title" id="tierTitle">Frontier</span>
+      <button class="demo-theme-btn" id="themeBtn" type="button">Dark</button>
+    </div>
+
+    <div class="effort-slider" id="effortSlider" data-effort-slider>
+      <div class="effort-slider__control" id="effortControl" role="slider" tabindex="0"
+           aria-label="Reasoning effort" aria-valuemin="0" aria-valuemax="2" aria-valuenow="2" aria-valuetext="Frontier">
+        <span class="effort-slider__track">
+          <span class="effort-slider__fill" id="effortFill"></span>
+          <canvas class="effort-slider__field" id="effortCanvas" aria-hidden="true"></canvas>
+          <span class="effort-slider__stops" aria-hidden="true">
+            <span style="left: 0%"></span>
+            <span style="left: 50%"></span>
+            <span style="left: 100%"></span>
+          </span>
+          <span class="effort-slider__thumb" id="effortThumb"></span>
+        </span>
+      </div>
+      <div class="effort-slider__labels" id="effortLabels">
+        <button type="button" data-idx="0" aria-pressed="false">Lite</button>
+        <button type="button" data-idx="1" aria-pressed="false">Ultra</button>
+        <button type="button" data-idx="2" aria-pressed="true">Frontier</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const LABELS = ["Lite", "Ultra", "Frontier"];
+      const THEME_BLUE = [49, 95, 158]; // #315F9E
+      const sliderEl = document.getElementById("effortSlider");
+      const controlEl = document.getElementById("effortControl");
+      const fillEl = document.getElementById("effortFill");
+      const thumbEl = document.getElementById("effortThumb");
+      const canvas = document.getElementById("effortCanvas");
+      const ctx = canvas.getContext("2d");
+      const titleEl = document.getElementById("tierTitle");
+      const labelBtns = [...document.querySelectorAll("#effortLabels button")];
+      const themeBtn = document.getElementById("themeBtn");
+
+      themeBtn.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        themeBtn.textContent = dark ? "Light" : "Dark";
+      });
+
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const hash = (v) => { const s = Math.sin(v * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+      const mix = (a, b, t) => a.map((c, i) => Math.round(c + (b[i] - c) * t));
+      const hslToRgb = (hue, sat, lit) => {
+        const h = ((hue % 360) + 360) % 360 / 60, s = sat / 100, l = lit / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(h % 2 - 1)), o = l - c / 2;
+        const ch = h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
+        return ch.map(v => Math.round((v + o) * 255));
+      };
+      const colorStrength = (r) => { const t = Math.min(1, clamp(r) * 2); return t * t * (3 - 2 * t); };
+      const getGradient = (r) => {
+        const hue = 210 + r * r * 8, st = colorStrength(r), gray = [229, 231, 235];
+        const stops = [[35, 48, 66], hslToRgb(hue - 12, 38, 47), hslToRgb(hue, 66, 72), hslToRgb(hue + 3, 78, 72)]
+          .map(s => s.map((ch, i) => Math.round(gray[i] + (ch - gray[i]) * st)));
+        const offsets = [0, 28, 65, 100];
+        const color = `linear-gradient(90deg, ${stops.map((s, i) => `rgb(${s.join(",")}) ${offsets[i]}%`).join(", ")})`;
+        return `linear-gradient(90deg, rgba(36,39,44,${0.8 * st}) 0%, rgba(36,39,44,0) 45%), ${color}`;
+      };
+      const stepSpring = (pos, vel, target, dt, stiffness = 400, damping = 23) => {
+        if (dt <= 0) return { pos, vel };
+        const decay = damping / 2, freq = Math.sqrt(Math.max(1e-6, stiffness - decay * decay));
+        const off = pos - target, coef = (vel + decay * off) / freq;
+        const env = Math.exp(-decay * dt), c = Math.cos(freq * dt), s = Math.sin(freq * dt);
+        const disp = env * (off * c + coef * s);
+        const nVel = env * (-decay * (off * c + coef * s) + freq * (-off * s + coef * c));
+        return { pos: target + disp, vel: nVel };
+      };
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0, height = 30, dpr = 1;
+      let ratio = 1, targetRatio = 1, ratioVel = 0;
+      let frontier = 1, frontierVel = 0;
+      let press = 1, targetPress = 1;
+      let deform = 0, deformVel = 0, phase = 0;
+      let dragging = false;
+
+      function syncLabels(r) {
+        const idx = Math.round(clamp(r) * 2);
+        titleEl.textContent = LABELS[idx];
+        controlEl.setAttribute("aria-valuenow", String(idx));
+        controlEl.setAttribute("aria-valuetext", LABELS[idx]);
+        labelBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+      }
+
+      function resize() {
+        const rect = controlEl.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+      }
+
+      function drawStars(fillW, opacity) {
+        const colors = [0.08, 0.3, 0.52, 0.74, 0.9].map(a => `rgb(${mix(THEME_BLUE, [255, 255, 255], a).join(",")})`);
+        const intensity = Math.max(0, (ratio - 0.5) * 2);
+        const cols = Math.max(1, Math.floor(fillW / 4)), rows = Math.max(1, Math.floor(height / 4));
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            const idx = row * cols + col, seed = hash(idx + 7), edge = (col + 0.5) / cols;
+            const density = Math.min(0.99, 0.14 + 0.8 * edge ** 1.4 + intensity * 0.05 * (0.4 + 0.6 * edge));
+            if (seed > density) continue;
+            const x = (col + 0.5) * fillW / cols + (hash(idx + 31) - 0.5) * 0.7;
+            const y = (row + 0.5) * height / rows + (hash(idx + 47) - 0.5) * 0.6;
+            const twinkle = 0.3 + 0.7 * Math.sin(phase * (1.8 + seed * 3) + idx * 1.618) ** 2;
+            const alpha = Math.min(1, opacity * (0.2 + 0.8 * edge) * twinkle * (1 + intensity * 0.18));
+            const size = seed > 0.55 ? 3.15 + edge * 0.55 : 1.1 + seed * 1.45 + edge * 0.35;
+            const color = colors[Math.min(colors.length - 1, Math.floor(hash(idx + 211) * colors.length))];
+            const room = 2 * Math.min(x, fillW - x, y, height - y);
+            for (const [spread, glow] of [[3, 0.08], [1.8, 0.2], [1, 1]]) {
+              const side = Math.min(size * spread, room);
+              if (side <= 0) continue;
+              ctx.globalAlpha = alpha * glow;
+              ctx.fillStyle = color;
+              ctx.beginPath();
+              ctx.roundRect(x - side / 2, y - side / 2, side, side, Math.min(0.55, side * 0.22));
+              ctx.fill();
+            }
+          }
+        }
+      }
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000));
+        last = now;
+        const prevRatio = ratio;
+        if (dragging || reduced) {
+          ratio = targetRatio;
+          ratioVel = 0;
+        } else {
+          const rNext = stepSpring(ratio, ratioVel, targetRatio, dt, 220, 26);
+          ratio = clamp(rNext.pos);
+          ratioVel = rNext.vel;
+        }
+        const vel = Math.max(-3.5, Math.min(3.5, (ratio - prevRatio) / dt));
+        press += (targetPress - press) * Math.min(1, dt * 18);
+        const targetDeform = Math.abs(vel) > 0.01 ? (vel / 3.5) * 0.46 : 0;
+        const dNext = stepSpring(deform, deformVel, targetDeform, dt, 400, 23);
+        deform = Math.max(-0.46, Math.min(0.46, dNext.pos));
+        deformVel = dNext.vel;
+
+        const frontierTarget = ratio >= 0.5 ? 1 : 0;
+        if (reduced) { frontier = frontierTarget; frontierVel = 0; }
+        else {
+          const fNext = stepSpring(frontier, frontierVel, frontierTarget, dt, 190, 25);
+          frontier = clamp(fNext.pos);
+          frontierVel = fNext.vel;
+          phase += (0.11 + ratio * ratio * 0.75 + Math.min(3.5, Math.abs(vel)) * 0.32) * dt;
+        }
+
+        const thumbX = Math.max(0, width - 32) * ratio;
+        const fillW = Math.min(32, width) + thumbX;
+        const stretch = Math.min(0.46, Math.abs(deform));
+        thumbEl.style.transform = `translate3d(${thumbX}px, 0, 0) scale(${press * (1 + stretch * 0.6)}, ${press * (1 - stretch * 0.38)}) skewX(${deform * -8}deg)`;
+        fillEl.style.width = `${fillW}px`;
+        fillEl.style.background = getGradient(ratio);
+
+        const dp = Math.max(0, (ratio - 0.5) * 2);
+        const depth = dp * dp * (3 - 2 * dp);
+        fillEl.style.opacity = String(1 - frontier * depth);
+        sliderEl.style.setProperty("--effort-hue", String(210 + ratio * ratio * 8));
+        sliderEl.style.setProperty("--effort-color-strength", `${colorStrength(ratio) * 100}%`);
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (frontier > 0.001 && width > 0) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(0, 0, fillW, height, Math.min(fillW, height) / 2);
+          ctx.clip();
+          if (depth > 0) {
+            const bg = ctx.createLinearGradient(0, 0, fillW, 0);
+            for (const [stop, amt] of [[0, 0.12], [0.5, 0.24], [1, 0.42]]) {
+              bg.addColorStop(stop, `rgb(${mix([0, 0, 0], THEME_BLUE, amt).join(",")})`);
+            }
+            ctx.globalAlpha = frontier * depth;
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, fillW, height);
+          }
+          drawStars(fillW, frontier * (0.12 + 0.88 * depth));
+          ctx.restore();
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(frame);
+      }
+
+      const ratioFromX = (clientX) => {
+        const b = controlEl.getBoundingClientRect();
+        return b.width <= 32 ? ratio : clamp((clientX - b.left - 16) / (b.width - 32));
+      };
+      controlEl.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        targetPress = 0.96;
+        controlEl.setPointerCapture(e.pointerId);
+        targetRatio = ratioFromX(e.clientX);
+        syncLabels(targetRatio);
+      });
+      controlEl.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        targetRatio = ratioFromX(e.clientX);
+        syncLabels(targetRatio);
+      });
+      const finishDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        targetPress = 1;
+        targetRatio = Math.round(targetRatio * 2) / 2;
+        syncLabels(targetRatio);
+      };
+      controlEl.addEventListener("pointerup", finishDrag);
+      controlEl.addEventListener("pointercancel", finishDrag);
+      controlEl.addEventListener("keydown", (e) => {
+        const cur = Math.round(targetRatio * 2);
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") targetRatio = Math.min(2, cur + 1) / 2;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") targetRatio = Math.max(0, cur - 1) / 2;
+        else return;
+        e.preventDefault();
+        syncLabels(targetRatio);
+      });
+      labelBtns.forEach((btn) => btn.addEventListener("click", () => {
+        targetRatio = Number(btn.dataset.idx) / 2;
+        syncLabels(targetRatio);
+      }));
+
+      new ResizeObserver(resize).observe(controlEl);
+      resize();
+      syncLabels(1);
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
