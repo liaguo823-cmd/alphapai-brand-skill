@@ -39,6 +39,7 @@ alphapai-brand-skill/
     │   │   ├── logos/                         # 13 个官方原始矢量 SVG & PNG
     │   │   ├── qr/                            # 官方二维码（卡片版 + 网页页脚方形纯码版）
     │   │   ├── banners/                       # 3 张官方丝带背景主图（Classic / Blue Mist / Deep Blue）
+    │   │   ├── whats-new/                     # 4 张 What's New 自然光影视觉舞台参考样图（云雾 / 丝光 / 水纹 / 叶影）
     │   │   └── fonts/                         # Manrope + Source Serif 4（含表格专用 opsz:8.5 tnum）+ OFL 协议
     │   └── templates/
     │       ├── ppt/                           # 唯一官方 6 页海外 PPTX 母版（AlphaPai-Brand-Template.pptx）

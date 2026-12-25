@@ -35,7 +35,7 @@ description: 按 AlphaPai 设计规范创建和迭代可交互 HTML 界面原型
 - 保留真实空状态、Show more/Show less 和业务组件变体，不凭空替换成虚线框、数字分页或其他设计系统。
 - **特色视觉与动效模式**（详见 [signature-patterns.md](references/signature-patterns.md)）：
   - **ASCII / 点阵头像与轻渐变卡片**：Featured Data/Skills 使用 `15×15` 点阵微图标（含 `0.24` 透明度背景点阵）+ `155deg` 左上角超轻渐隐底；Featured Plugins 使用 `16:9` 柔雾淡彩渐变封面 + `48×48px` 透明底点阵标 + 浅蓝 `#EAF0F7` `Connect` 按钮；Marketplace 列表图标用 `40×40px`（`radius 10px`）柔色点阵方标；人物头像用圆形 `9×10` ASCII 点阵。
-  - **What's New 弹窗**：`524px` 宽 `21px` 圆角白底（Dark `#1C1C1C`），上 `2:1` 天蓝云雾视觉区 + 右上 `34×34px` 圆形毛玻璃关闭钮，下居中 `22/30px` 标题 + 执行黑胶囊按钮（`Try it`）+ `4px→11px` 品牌蓝胶囊分页器。
+  - **What's New 入口胶囊与 4 套自然光影弹窗**：外层晴空蓝渐变胶囊（花体 `See` + `What's new` + 右下点阵星光 + hover 扫光）；`524px` 宽 `21px` 圆角弹窗，上半 `2:1` 舞台统一用「低饱和自然光影底（晴空云雾 / 丝绸斜光 / 水波焦散 / 暖石叶影）× 左侧点阵隐喻标 × 单张半透明白玻璃局部 UI」+ 右上 `34×34px` 毛玻璃关闭钮，下半居中 `22/30px` 标题 + 执行黑胶囊按钮（`Try it`）+ `4px→11px` 品牌蓝分页器。
   - **ASCII Logo 暗黑 Hero 动效**：纯黑 `#000` + WebGL 蓝紫侧向体积射线 + `30fps` 等宽字符流（`. / = 1 0 P A I`）12 秒 Logo ↔ 上升投研趋势折线双形态循环 + 左侧标题安全区衰减 + 鼠标轻排斥 + `prefers-reduced-motion` 静帧降级。
 
 ## PDF 排版流程
