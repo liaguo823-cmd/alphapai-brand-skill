@@ -46,7 +46,7 @@ alphapai-brand/
 │   ├── email-template-guide.md            # 海外邮件模板规范（4 风格 × 7+ 业务场景 + 研报数据表样式）
 │   └── quick-prompt.md                    # 一键粘贴给任意 AI 的品牌提示词卡
 ├── assets/
-│   ├── logos/                             # 15 个官方原始矢量 SVG & PNG（浅底渐变、深底纯白反白、纯图形、纯字标、弥散双色、App 图标、登录页标）
+│   ├── logos/                             # 13 个官方原始矢量 SVG & PNG（浅底渐变、深底纯白反白、纯图形、纯字标、弥散双色、登录页标）
 │   ├── banners/                           # 3 张官方背景主图（Classic 品牌蓝 / Blue Mist 弥散蓝 v5 / Deep Blue 深海蓝 v2）
 │   └── fonts/                             # 官方嵌入字体（Manrope 400/600/700 + Variable woff2、Source Serif 4 正文与表格专用 opsz:8.5 tnum）+ 开源协议
 └── templates/

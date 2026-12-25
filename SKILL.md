@@ -53,7 +53,7 @@ Read the matching reference file **before** generating output:
 - **White / Light backgrounds**: `assets/logos/alphapai-lockup-gradient.svg` (preferred full lockup, `1560×334`) or `alphapai-lockup-blue-flat.{svg,png}`.
 - **Dark / `#315F9E` / `#142D4F` backgrounds**: `assets/logos/alphapai-lockup-white.svg` (pure `#FFFFFF` reversed lockup, **no white container box behind it**).
 - **Blue Mist (`#F2F7FF`) banners**: `alphapai-avatar-official.png` + `alphapai-wordmark-mist.{svg,png}` (`#203B61` Alpha + `#6896D2` Pai).
-- **Icon-only / Square**: `alphapai-mark-gradient.svg` (`434×321`), `alphapai-mark-square.svg` (`500×500`), or `alphapai-app-icon-light.{svg,png}` (`120×120` rounded icon).
+- **Icon-only / Square**: `alphapai-mark-gradient.svg` (`434×321`), `alphapai-mark-square.svg` (`500×500`), or `alphapai-avatar-official.png` (`120×120` square icon).
 - **Auth / Hero Silhouette**: `alphapai-auth-mark-black.svg` (light) / `alphapai-auth-mark-white.svg` (dark).
 
 ## Deliverable Recipes

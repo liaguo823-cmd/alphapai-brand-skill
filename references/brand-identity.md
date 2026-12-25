@@ -73,7 +73,6 @@ Always use the bundled original vector SVGs or PNGs—never redraw the crossing 
 | `alphapai-avatar-official.png` | Square PNG | Crisp raster ribbon avatar | HTML email headers (`36×36` or `44×44` rounded `8px` white badge) |
 | `alphapai-wordmark-blue.svg` / `.png` | `1040 × 334` | Standalone `#315F9E` `AlphaPai` wordmark | Paired with `alphapai-avatar-official.png` in Clean White emails |
 | `alphapai-wordmark-mist.svg` / `.png` | `1040 × 334` | Two-tone `Alpha` (`#203B61`) + `Pai` (`#6896D2`) wordmark | Blue Mist (`B`) email banners & `pdf-04` headers |
-| `alphapai-app-icon-light.svg` / `.png` | `120 × 120` (`rx=26`) | White rounded square tile with dark fade ribbon | Browser favicon, macOS/iOS app icon, tab icon |
 | `alphapai-auth-mark-black.svg` / `white.svg` | `434 × 320` | Latest login/register silhouette with soft bottom fade | Auth screens, splash hero visuals, editorial cover accents |
 
 ### Logo Guardrails
