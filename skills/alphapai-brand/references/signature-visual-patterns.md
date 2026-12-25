@@ -53,44 +53,21 @@ AlphaPai 不用通用扁平矢量图标，而是用 **精密点阵 / ASCII 微�
 
 ---
 
-## 二、What's New 入口胶囊标签 + 4 套自然光影弹窗体系
+## 二、What's New 入口胶囊与特性弹窗风格
 
-用于 PaiWork 新对话首屏的轻量上新提醒与多步功能导览，包含 **外层触发胶囊 Tag** 与 **4 张差异化自然光影氛围弹窗**。
+用于功能上新提醒、特性展示弹窗及同类品牌推广卡片，重在提炼可复用的空气感视觉原则（官方氛围参考样图见 `assets/whats-new/*.webp`）：
 
-### 2.1 外层入口胶囊标签（`See What's new ›` Tag）
-- **定位与尺寸**：居中悬浮于空白页顶部（`top: 32px`, `transform: scale(0.9)`），全圆角胶囊（`border-radius: 999px`，`min-width: 160px`，`min-height: 38px`，`padding: 0 6px`，`gap: 5px`）。
-- **晴空发光渐变底**：
-  `radial-gradient(ellipse at 4% -68%, #90DCFF 0%, transparent 66%), linear-gradient(124deg, #40BCF7 0%, #4AB7FA 38%, #44C5FC 49%, #459FF5 78%, #51A9FA 100%)`
-  + 内层斜向青白径向光晕（`#59E7FD`，`rotate(-23deg)`）。
-- **右下角稀疏白色点阵星光**：`13 × 8` 点阵贴片（`42×26px`，`opacity: 0.45`，纯白与 `56%` 白双档透明度），与全站 ASCII 点阵语言呼应。
-- **字体混搭**：花体手写 `See`（`Mrs Saint Delafield` / `Snell Roundhand`, `30px`）+ `Manrope 600` `15/20px` `What's new` + `13px` 右箭头 `›`（纯白文字配柔和投影 `0 1px 2px rgb(12 67 109 / 40%)`）。
-- **Hover 扫光交互**：悬停时饱和度轻提 `saturate(1.08)`，一道 `111°` 透明冰白高光在 `0.86s cubic-bezier(.35, .15, .65, .85)` 内从左向右扫过（减弱动态模式下回退为 `0.35` 静态微光）。
+### 2.1 外层入口胶囊（`See What's new ›`）
+- 居中悬浮全圆角胶囊（`min-width: 160px`, `min-height: 38px`, `border-radius: 999px`），晴空蓝轻渐变底（`#40BCF7 → #44C5FC → #51A9FA`）+ 右下稀疏白色点阵星光（`opacity: 0.45`）+ 花体 `See` 混排 `Manrope 600` `What's new` + hover `0.86s` 斜向轻扫光动效。
 
-### 2.2 统一弹窗外壳与底部结构（`524px` Modal）
-| 模块 | 浅色模式规范 | 深色模式规范 |
-|---|---|---|
-| **弹窗外框** | 宽 `min(524px, calc(100vw - 32px))`，圆角 `21px`（移动端 `≤430px` 为 `17px`），`1px solid #E8EBEE`，白底 `#FFFFFF`，大扩散阴影 `0 22px 56px -22px rgb(37 50 73 / .38), 0 4px 12px rgb(37 50 73 / .09)` | 边框 `#34343A`，底色 `#1C1C1C`，深色投影 `0 22px 56px -22px rgb(0 0 0 / .65)` |
-| **背景遮罩** | `rgb(40 52 73 / .15)` + `backdrop-filter: blur(3px)` | `rgb(0 0 0 / .45)` + `backdrop-filter: blur(3px)` |
-| **顶部关闭按钮** | 右上角 `top: 12px; right: 12px`，`34×34px` 圆形毛玻璃按钮：`linear-gradient(155deg, rgb(255 255 255 / .68), rgb(244 249 255 / .38))`，内描边 `inset 0 0 0 1px rgb(255 255 255 / .85)`，`backdrop-filter: blur(9px)`，图标 `#283644` | 同浅色毛玻璃悬浮在顶部视觉舞台上 |
-| **下半居中排版** | `padding: 16px 25px 20px`，`Manrope`：主标题 `h3` `22/30px` 字重 `650` 字距 `-0.3px`（`#1C1C1E`）；说明 `p` `14/22px` 最大宽 `412px`（`#62636D`），均启用 `text-wrap: balance` | 主标题 `#F2F2F2`，说明 `#ABABAF` |
-| **主 CTA 按钮** | **执行黑胶囊**（`Try it`）：宽 `96px`，高 `40px`，`border-radius: 999px`，`#1C1C1E` 底白字（hover `#343437`），`14/22px` 字重 `580` | `#EDEDEE` 底 `#1C1C1E` 黑字（hover `#D8D8DB`） |
-| **底部分页器** | 宽 `96px`，`margin-top: 14px`，左右 `26×26px` 箭头 + 4 点步进（未选中 `4×4px #C4CAD3`，当前项平滑展开为 **`11×4px` 品牌蓝 `#315F9E` 短胶囊**，`transition: width .16s ease`），支持键盘左右键 | 未选中 `#666D78`，当前胶囊 `#A1BFEE` |
-
-### 2.3 四套自然光影视觉舞台全览（`aspect-ratio: 2 / 1`）
-4 张弹窗并非千篇一律的纯蓝背景，而是围绕 **「低饱和自然光影底 × 左侧点阵隐喻徽章 × 半透明白玻璃局部 UI」** 构建了 4 种呼应功能气质的自然光影场景（官方样图见 `assets/whats-new/`）：
-
-| 编号与功能 | 文案主副标 | 自然光影氛围底图 | 左侧低对比点阵徽章 | 悬浮半透明玻璃 UI 演示 | 官方参考图 |
-|---|---|---|---|---|---|
-| **01 · Research modes** | *Go as deep as you need* | **晴空云雾蓝（Sky & Soft Clouds）**：淡天蓝 `#DAE7F4` 柔云光影，清透开阔 | 淡蓝点阵「对称四瓣星花标」（呼应 Deep Research） | 半透明白玻璃输入框 + 向上展开模式菜单（选中 `Deep Research` 用品牌蓝实心 `#315F9E` 白字，配品牌蓝发送箭头） | `assets/whats-new/research-mode.webp` |
-| **02 · Enhance prompt** | *Start with a rough question* | **冷白丝绸斜光（Lavender-Blue Silk Rays）**：淡紫蓝冰白斜向柔光折痕，轻盈洁净 | 淡蓝点阵「四芒星尘集群」（主星 + 双伴星，呼应 AI 润色增强） | 居中单张磨砂白玻璃输入框（短问句自动扩写为结构化投研指令 + 撤销钮 + 品牌蓝发送钮） | `assets/whats-new/enhance-prompt.webp` |
-| **03 · Cross-verification** | *Double-check before you rely on it* | **清透水波焦散光（Pale Cyan Water Caustics）**：极淡冰青蓝水面光纹折射，象征透明可溯源 | 淡青灰点阵「文档 + 放大镜核验标」（呼应交叉验证） | 偏右玻璃对话卡片（追问气泡 + 核验图标选中态 + `Double-check result / Mostly supported.` 溯源结论） | `assets/whats-new/cross-verification.webp` |
-| **04 · Workspace layout** | *A layout that fits how you work* | **暖石棕榈叶影（Warm Stone & Botanical Shadow）**：柔和暖米白墙面 + 右侧虚化棕榈叶光影，沉静舒适 | 暖灰点阵「左右分屏框架标」（呼应布局切换） | 居中玻璃设置卡（`Settings > Configurations / Workspace layout` + 左右分屏线框单选卡，选中卡配 `#315F9E` 细描边与蓝点单选框） | `assets/whats-new/workspace-layout.webp` |
-
-### 2.4 延伸设计任何新 What's New 卡片的四条铁律
-1. **低饱和真实光影感**：只用极淡的自然光影底（云雾 / 丝光 / 水纹 / 暖石叶影），绝不用艳丽紫粉渐变或廉价 3D 光球。
-2. **左侧必配低对比点阵隐喻标**：在视觉舞台左侧留白处放 1 枚同色系低对比点阵微图形，呼应功能含义并延续品牌点阵基因。
-3. **只放 1 个克制裁剪的毛玻璃局部 UI**：白色半透明卡片配 `1px` 白色亮边与柔和长阴影，内部高亮严格用 `#315F9E` 与 `Manrope`，绝不塞整屏后台截图。
-4. **单焦点极简底部**：居中短标题 + 1–2 行解释 + 1 枚 `#1C1C1E` 执行黑胶囊按钮 + 胶囊步进分页器。
+### 2.2 弹窗与特性展示视觉原则
+- **视觉舞台（上半 `2:1` 展示区）**：
+  - 适当融入**透明度很低、低饱和的真实自然光影底**（如晴空柔云、冷白丝绸斜光、清透水波光纹、暖石叶影等，克制透气，不用高饱和紫粉或霓虹渐变）。
+  - 搭配**同色系低对比点阵隐喻标**（置于留白侧，呼应主题并延续品牌点阵基因）。
+  - 主体放**单焦点半透明白玻璃局部 UI**（微透明白底 + 细亮边 + 柔和长阴影，交互高亮用品牌蓝 `#315F9E`，**不塞整屏密集截图**）。
+  - 右上角悬浮 `34×34px` 圆形毛玻璃关闭钮（`backdrop-filter: blur(9px)`）。
+- **弹窗外壳与底部排版（`524px` 宽，`21px` 圆角，浅色 `#FFFFFF` / 深色 `#1C1C1C`）**：
+  - 底部统一**居中短标题**（`Manrope 650 22/30px`）+ 1–2 行简短说明（`14/22px`）+ **`#1C1C1E` 执行黑胶囊按钮**（深色 `#EDEDEE` 黑字，`96×40px`, `border-radius: 999px`）+ **`4px → 11px` 品牌蓝（`#315F9E` / 深色 `#A1BFEE`）伸长分页器**。
 
 ---
 

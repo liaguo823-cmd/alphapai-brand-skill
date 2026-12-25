@@ -32,22 +32,14 @@
 
 ---
 
-## 二、What's New 入口胶囊标签 + 4 套自然光影特性弹窗
+## 二、What's New 入口胶囊与特性弹窗风格
 
-- **外层入口胶囊标签（`See What's new ›` Tag）**：
-  - 居中悬浮在 New Chat 空白页顶部（`top: 32px`, `scale(0.9)`），全圆角胶囊（`min-width: 160px`, `min-height: 38px`, `border-radius: 999px`）。
-  - 晴空蓝发光渐变底（`#40BCF7 → #4AB7FA → #44C5FC → #459FF5 → #51A9FA` + 左上 `#90DCFF` 径向高光 + 内层斜向 `#59E7FD` 柔光 + 右下 `13×8` 稀疏白色点阵星光 `opacity: 0.45`）。
-  - 花体手写 `See`（`Mrs Saint Delafield` / `Snell Roundhand`, `30px`）+ `Manrope 600 15/20px` `What's new` + `13px` 右箭头；hover 饱和度轻提 `saturate(1.08)` 并触发 `0.86s` 斜向冰白光带扫过。
-- **居中特性弹窗外壳（`new-chat-whats-new-dialog`）**：
-  - 宽 `min(524px, calc(100vw - 32px))`，圆角 `21px`（移动端 `≤430px` 为 `17px`），边框 `1px solid #E8EBEE`（Dark `#34343A`），底色 `#FFFFFF`（Dark `#1C1C1C`），柔和扩散大投影 `0 22px 56px -22px rgb(37 50 73 / .38), 0 4px 12px rgb(37 50 73 / .09)`；遮罩 `rgb(40 52 73 / .15)` + `backdrop-filter: blur(3px)`。
-  - 右上角 `12px` 处悬浮 `34×34px` 圆形毛玻璃关闭按钮（`linear-gradient(155deg, rgb(255 255 255 / .68), rgb(244 249 255 / .38))` + `blur(9px)`）。
-  - 下半居中编辑区（`padding: 16px 25px 20px`）：标题 `h3` `Manrope 650 22/30px`（`letter-spacing: -0.3px`, `#1C1C1E` / `#F2F2F2`）+ 说明 `p` `14/22px` 最大宽 `412px`（`#62636D` / `#ABABAF`）+ 执行黑胶囊主按钮 `Try it`（`96×40px`, `border-radius: 999px`, `#1C1C1E` 白字 / Dark `#EDEDEE` 黑字）+ 宽 `96px` 分页器（未选中 `4×4px #C4CAD3`，当前项平滑展开为 `11×4px` 品牌蓝 `#315F9E` / Dark `#A1BFEE` 短胶囊，支持左右方向键）。
-- **上半 `2:1` 视觉舞台的 4 套自然光影体系**（统一遵循「低饱和真实自然光影底 × 左侧同色系低对比点阵隐喻徽章 × 悬浮半透明白玻璃局部 UI」）：
-  1. **01 · Research modes（*Go as deep as you need*）**：**晴空云雾蓝**（`#DAE7F4` 柔云光感）+ 左侧淡蓝点阵四瓣星花标 + 半透明玻璃输入框与上弹模式菜单（`Deep Research` 选中态用实心 `#315F9E` 白字）。
-  2. **02 · Enhance prompt（*Start with a rough question*）**：**冷白丝绸斜光**（淡紫蓝冰白柔光折痕）+ 左侧淡蓝点阵四芒星尘集群 + 居中单张磨砂白玻璃输入框（短问句扩写演示）。
-  3. **03 · Cross-verification（*Double-check before you rely on it*）**：**清透水波焦散光**（极淡冰青蓝水面光纹折射）+ 左侧淡青灰点阵「文档+放大镜」标 + 偏右玻璃对话核验卡片（`Double-check result / Mostly supported.`）。
-  4. **04 · Workspace layout（*A layout that fits how you work*）**：**暖石棕榈叶影**（暖米白墙面 + 右侧虚化叶影）+ 左侧暖灰点阵双栏分屏标 + 居中玻璃设置卡（`Chat on the left / Chat on the right` 单选线框卡，选中态 `#315F9E` 描边）。
-  - 延伸新弹窗时严格延续这四条规律：低饱和自然光影底、左侧点阵隐喻标、单焦点半透明毛玻璃真实 UI 局部、绝不放整屏密杂截图或高饱和紫粉霓虹渐变。
+- **外层入口胶囊（`See What's new ›`）**：晴空蓝轻渐变全圆角胶囊（`min-width: 160px`, `min-height: 38px`）+ 右下 `0.45` 透明白色点阵星光 + 花体 `See` 混排 `Manrope 600` `What's new` + hover `0.86s` 斜向扫光。
+- **特性展示弹窗原则（`524px` 宽、`21px` 圆角、浅色 `#FFFFFF` / 深色 `#1C1C1C`，右上 `34×34px` 圆形毛玻璃关闭钮）**：
+  - 上半 `2:1` 展示区可适当融入**低透明度、低饱和的真实自然光影底**（如柔云、丝绸斜光、水波光纹、暖石叶影等，克制透气，不用高饱和霓虹）。
+  - 搭配**同色系低对比点阵隐喻标**，延续品牌点阵视觉基因。
+  - 主体放**单焦点半透明白玻璃局部 UI**（不塞整屏密集截图，交互高亮用 `#315F9E`）。
+  - 底部统一**居中标题（`22/30px`）+ 简短说明（`14/22px`）+ `#1C1C1E` 执行黑胶囊按钮（深色 `#EDEDEE` 黑字）+ `4px → 11px` 品牌蓝（`#315F9E` / 深色 `#A1BFEE`）伸长分页器**。
 
 ---
 
