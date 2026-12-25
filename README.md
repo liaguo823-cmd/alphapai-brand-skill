@@ -4,8 +4,8 @@
 
 | Skill | 核心定位与用途 | 包含内容 |
 |---|---|---|
-| **`alphapai-brand`** | **品牌资产与对外交付物** | 官方 Logo（13 个原始 SVG/PNG）、官方二维码、官方丝带图形、商用字体（Manrope + Source Serif 4）、唯一官方 6 页海外 PPT 母版（`AlphaPai-Brand-Template.pptx`）、6 套海外研报 PDF 页眉页脚模板、4 套海外 HTML 邮件模板、生成式 HTML 网站底部样式（`Go deeper with PaiWork ↗`）、品牌色板 |
-| **`alphapai-design`** | **PaiWork 产品 UI 高保真原型 + 线上真实组件还原 + 研报 PDF 严苛排版** | PaiWork 前端线上组件完整设计规范（509 条真实 CSS/SCSS 变量与组件状态、明暗双色映射、弹窗/按钮/Toast/表格/空状态约束）+ 研报 PDF v6 严苛排版与验证流程 |
+| **`alphapai-brand`** | **品牌资产与对外交付物** | 官方 Logo（13 个原始 SVG/PNG）、官方二维码、官方丝带图形、商用字体（Manrope + Source Serif 4）、唯一官方 6 页海外 PPT 母版（`AlphaPai-Brand-Template.pptx`）、6 套海外研报 PDF 页眉页脚模板、4 套海外 HTML 邮件模板、生成式 HTML 网站底部样式（`Go deeper with PaiWork ↗`）、品牌色板、以及 **ASCII 头像/轻渐变卡片、What's New 弹窗与 ASCII Logo 动效首屏模板** |
+| **`alphapai-design`** | **PaiWork 产品 UI 高保真原型 + 线上真实组件还原 + 研报 PDF 严苛排版** | PaiWork 前端线上组件完整设计规范（509 条真实 CSS/SCSS 变量与组件状态、明暗双色映射、弹窗/按钮/Toast/表格/空状态约束）、**ASCII/点阵图标与轻渐变卡片 / What's New 弹窗 / ASCII Logo Hero 原型实现规范** + 研报 PDF v6 严苛排版与验证流程 |
 
 ---
 
@@ -34,7 +34,7 @@ alphapai-brand-skill/
 └── skills/
     ├── alphapai-brand/                        # 品牌资产与对外交付物 Skill
     │   ├── SKILL.md
-    │   ├── references/                        # 品牌识别、UI 速查、PPT/PDF/Email 规范、一键粘贴提示词
+    │   ├── references/                        # 品牌识别、UI 速查、PPT/PDF/Email 规范、特色视觉与动效模式（ASCII/轻渐变卡/What's New/Logo动效）、一键粘贴提示词
     │   ├── assets/
     │   │   ├── logos/                         # 13 个官方原始矢量 SVG & PNG
     │   │   ├── qr/                            # 官方二维码（卡片版 + 网页页脚方形纯码版）
@@ -44,12 +44,13 @@ alphapai-brand-skill/
     │       ├── ppt/                           # 唯一官方 6 页海外 PPTX 母版（AlphaPai-Brand-Template.pptx）
     │       ├── pdf/                           # 方案三超紧凑页眉页脚 + 01~05 五版离线 HTML + v6 样张 PDF
     │       ├── email/                         # 海外邮件源码（templates.js / report-example.js / styles.css）
-    │       └── web/                           # 生成式 HTML 网站官方底部 CTA & 页脚模板（alphapai-web-footer.html）
+    │       └── web/                           # 生成式 HTML 网站底部模板（alphapai-web-footer.html）+ 独立暗黑 ASCII Logo Hero 动效模板（alphapai-ascii-logo-hero.html）
     └── alphapai-design/                       # PaiWork UI 高保真原型 + 真实组件还原 + PDF v6 严苛排版 Skill
         ├── SKILL.md
         ├── agents/openai.yaml                 # Codex 元信息配置
         └── references/
             ├── ui-specification.md            # PaiWork 线上前端完整 UI 与组件规范
+            ├── signature-patterns.md          # ASCII 头像与轻渐变卡片 / What's New 弹窗 / ASCII Logo 动效原型规范
             └── pdf-layout-v6.md               # 研究报告 PDF v6 严苛排版规范与验收清单
 ```
 
