@@ -21,7 +21,7 @@ Canonical brand foundations for **AlphaPai** (overseas flagship AI research work
 ## 2. Official Brand Color System
 
 ### 2.1 Theme Blue 10-Step Scale (`--theme-blue-*`)
-Muted institutional slate-blue inspired by top-tier investment research aesthetics. **Never replace with vivid SaaS blue (`#2563EB`, `#1D4ED8`, `#2A66F6`).**
+Muted institutional slate-blue inspired by top-tier investment research aesthetics. **Never replace `#315F9E` with vivid SaaS blue (`#2563EB`, `#1D4ED8`) for UI accents, text, or solid fills.**
 
 | Token | Hex | Typical Role |
 |---|---|---|
@@ -39,21 +39,23 @@ Muted institutional slate-blue inspired by top-tier investment research aestheti
 ### 2.2 Brand Structural & Editorial Anchors
 | Role | Hex | Where Used |
 |---|---|---|
-| **Brand Deep Navy** | `#142D4F` | Deep Blue PPT covers/dividers, Deep Blue PDF/Email banners, Logo gradient deep stop |
+| **Brand Deep Navy** | `#142D4F` (PDF/Email/Logo) · `#0C2249` (PPT cover base) | Deep Blue PDF/Email banners, Logo gradient deep stop, PPT Cover/Closing backdrop |
 | **Logo Gradient Sky Stop** | `#86B9EC` | Official ribbon mark light highlight stop (`#142D4F` → `#315F9E` → `#86B9EC`) |
-| **PPT Primary Heading Ink** | `#233E61` | Slide titles, section headings, table headers on white slides |
+| **PPT Primary Heading Ink** | `#233E61` | Slide titles (`30–45pt`), column headings (`21pt`), inline subheadings (`15pt`) |
 | **PDF Primary Heading Ink** | `#17212D` | Report H1–H4, table headers, inline `strong` |
-| **Editorial Body / Secondary** | `#303844` (PDF body) · `#59677A` (PPT & Email body) · `#5E6978` (PDF meta) | High-legibility cool neutral ink |
-| **Editorial Hairline / Rule** | `#DFE8F4` (PPT/Email card border) · `#D8DEE6` (PDF table rules) · `#DEE8F4` (PDF header divider) | Restraint over heavy drop shadows |
+| **Editorial Body / Secondary** | `#303844` (PDF body) · `#46566C` (PPT body & tables) · `#59677A` (PPT captions/footer & Email body) · `#5E6978` (PDF meta) | High-legibility cool neutral ink |
+| **Editorial Hairline / Rule** | `#BDD2EB` (PPT table `0.75pt` borders) · `#DFE8F4` (Email card borders) · `#D8DEE6` (PDF table rules) · `#DEE8F4` (PDF header divider) | Restraint over heavy drop shadows |
 
-### 2.3 Four Signature Visual Directions (Shared Across PPT, PDF & Email)
+### 2.3 Four Signature Visual Directions (Email & Optional PDF Templates)
+
+> **PPT Note**: Overseas PPT decks do **not** split into A/B/C themes — always use the **single official 6-slide template** `templates/ppt/AlphaPai-Brand-Template.pptx` (dark navy `#0C2249` architectural cover/closing + vertical `#FFFFFF → #F0F6FF → #D6E7FF` interior slides + `#315F9E` table headers). The four directions below govern **HTML Emails** (`templates/email/`) and **optional PDF header styles** (`templates/pdf/pdf-01..05`).
 
 | Direction | Mood & Best Use | Hero / Header Surface | Wordmark / Title Ink | Accent Bar / Footer | Official Banner Asset |
 |---|---|---|---|---|---|
-| **A · Classic (品牌蓝)** | Default corporate decks, standard emails, client presentations | `#315F9E` | `Alpha` `#FFFFFF` + `Pai` `#B8D5FA` | `#315F9E` footer; white slides with `#F0F6FF → #D6E7FF` footer bar | `assets/banners/banner-classic-blue.png` |
-| **B · Blue Mist (弥散蓝)** | Modern AI proposals, light-airy decks, executive newsletters | `#F2F7FF` diffused mist | `Alpha` `#203B61` + `Pai` `#6896D2` | `#F7FBFF → #DCECFF` (`linear-gradient(120deg)`), footer text `#3A5E8B` | `assets/banners/banner-blue-mist.png` |
-| **C · Deep Blue (深海蓝)** | Keynote covers, institutional flagship reports, high-impact sharing | `#142D4F` deep navy | `Alpha` `#FFFFFF` + `Pai` `#AACDF4` | `#142D4F → #315F9E` gradient, white footer text | `assets/banners/banner-deep-blue.png` |
-| **D · Clean White (简洁白)** | Transactional emails (OTP/invitations), print-friendly research PDFs | `#FFFFFF` | Official gradient lockup `#315F9E` + `#0B0D12` / `#17212D` body | `#FFFFFF` or subtle `#F8FBFF → #EAF0F7` band | None (pure typography) |
+| **A · Classic (品牌蓝)** | Default overseas emails, standard corporate headers | `#315F9E` | `Alpha` `#FFFFFF` + `Pai` `#B8D5FA` | `#315F9E` footer | `assets/banners/banner-classic-blue.png` |
+| **B · Blue Mist (弥散蓝)** | Modern AI newsletters, light-airy PDF headers (`pdf-04`) | `#F2F7FF` diffused mist | `Alpha` `#203B61` + `Pai` `#6896D2` | `#F7FBFF → #DCECFF` (`linear-gradient(120deg)`), footer text `#3A5E8B` | `assets/banners/banner-blue-mist.png` |
+| **C · Deep Blue (深海蓝)** | Flagship report headers (`pdf-05`), high-impact executive emails | `#142D4F` deep navy | `Alpha` `#FFFFFF` + `Pai` `#AACDF4` | `#142D4F → #315F9E` gradient, white footer text | `assets/banners/banner-deep-blue.png` |
+| **D · Clean White (简洁白)** | Transactional emails (OTP/invitations), print-friendly research PDFs (`pdf-01` / Scheme 3) | `#FFFFFF` | Official gradient lockup `#315F9E` + `#0B0D12` / `#17212D` body | `#FFFFFF` or subtle `#F8FBFF → #EAF0F7` band | None (pure typography) |
 
 ---
 
@@ -70,7 +72,7 @@ Always use the bundled original vector SVGs or PNGs—never redraw the crossing 
 | `alphapai-mark-square.svg` | `500 × 500` | Centered square gradient ribbon symbol | Avatars, square icon slots |
 | `alphapai-avatar-official.png` | Square PNG | Crisp raster ribbon avatar | HTML email headers (`36×36` or `44×44` rounded `8px` white badge) |
 | `alphapai-wordmark-blue.svg` / `.png` | `1040 × 334` | Standalone `#315F9E` `AlphaPai` wordmark | Paired with `alphapai-avatar-official.png` in Clean White emails |
-| `alphapai-wordmark-mist.svg` / `.png` | `1040 × 334` | Two-tone `Alpha` (`#203B61`) + `Pai` (`#6896D2`) wordmark | Blue Mist (`B`) banners & decks |
+| `alphapai-wordmark-mist.svg` / `.png` | `1040 × 334` | Two-tone `Alpha` (`#203B61`) + `Pai` (`#6896D2`) wordmark | Blue Mist (`B`) email banners & `pdf-04` headers |
 | `alphapai-app-icon-light.svg` / `.png` | `120 × 120` (`rx=26`) | White rounded square tile with dark fade ribbon | Browser favicon, macOS/iOS app icon, tab icon |
 | `alphapai-auth-mark-black.svg` / `white.svg` | `434 × 320` | Latest login/register silhouette with soft bottom fade | Auth screens, splash hero visuals, editorial cover accents |
 

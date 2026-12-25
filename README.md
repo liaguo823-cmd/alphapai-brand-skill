@@ -13,7 +13,7 @@
 > 帮我全局安装这个 AlphaPai 品牌规范 Skill，运行 `npx skills add liaguo823-cmd/alphapai-brand-skill -g -y`（如果没有 npx，也可以直接 `git clone https://github.com/liaguo823-cmd/alphapai-brand-skill.git ~/.agents/skills/alphapai-brand`）。
 
 安装后直接对 AI 说：
-> “用 AlphaPai 品牌规范，基于 `AlphaPai-B-Blue-Mist.pptx` 母版帮我做一份 8 页的海外产品方案 PPT。”
+> “用 AlphaPai 品牌规范，基于官方 `AlphaPai-Brand-Template.pptx` 母版帮我做一份 8 页的海外产品方案 PPT。”
 > “用 AlphaPai 研报 PDF 规范（方案三超紧凑页眉 + v6 排版），把这份 Markdown 转成 A4 PDF。”
 > “按 AlphaPai 弥散蓝邮件样式写一封新功能发布 / 日报推送 HTML 邮件。”
 
@@ -39,9 +39,9 @@ alphapai-brand/
 ├── SKILL.md                               # Agent Skill 标准入口（核心规则 + 场景路由）
 ├── README.md                              # 本使用指南
 ├── references/                            # 6 份结构化规范文档
-│   ├── brand-identity.md                  # 品牌定位、域名/Slogan、Logo 用法、色板与 A/B/C/D 四套视觉风格
+│   ├── brand-identity.md                  # 品牌定位、域名/Slogan、Logo 用法、色板与邮件/PDF 四套视觉风格
 │   ├── ui-design-system.md                # AlphaPai / PaiWork / PaiMeeting 产品 UI 设计规范（明暗双色、按钮语义、字号、组件）
-│   ├── ppt-template-guide.md              # 海外 PPT 12 页母版规范（A 品牌蓝 / B 弥散蓝 / C 深海蓝）
+│   ├── ppt-template-guide.md              # 海外 PPT 唯一官方 6 页母版规范（AlphaPai-Brand-Template.pptx）
 │   ├── pdf-report-guide.md                # 海外研报 PDF 排版规范 v6 + 方案三超紧凑页眉页脚 + 五版对比
 │   ├── email-template-guide.md            # 海外邮件模板规范（4 风格 × 7+ 业务场景 + 研报数据表样式）
 │   └── quick-prompt.md                    # 一键粘贴给任意 AI 的品牌提示词卡
@@ -50,7 +50,7 @@ alphapai-brand/
 │   ├── banners/                           # 3 张官方背景主图（Classic 品牌蓝 / Blue Mist 弥散蓝 v5 / Deep Blue 深海蓝 v2）
 │   └── fonts/                             # 官方嵌入字体（Manrope 400/600/700 + Variable woff2、Source Serif 4 正文与表格专用 opsz:8.5 tnum）+ 开源协议
 └── templates/
-    ├── ppt/                               # 3 套海外 12 页可编辑 PPTX 母版（A Classic / B Blue Mist / C Deep Blue）
+    ├── ppt/                               # 唯一官方海外可编辑 PPTX 母版（AlphaPai-Brand-Template.pptx，6 页完整版式规范）
     ├── pdf/                               # 方案三超紧凑页眉页脚 HTML + 01~05 五版离线 HTML 模板 + v6 排版样张 PDF + 3× 静态页眉页脚 PNG
     └── email/                             # 海外邮件渲染源码（templates.js / report-example.js / styles.css）
 ```

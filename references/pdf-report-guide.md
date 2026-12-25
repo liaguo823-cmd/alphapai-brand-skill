@@ -50,8 +50,8 @@ All 5 are self-contained offline HTML templates (fonts & vector logos embedded; 
 | `pdf-01-research-standard.html` | **01 Research Standard** — White header, left gradient logo, thin rule, single-line footer | `58px` / `32px` | Daily research exports, B&W print-friendly |
 | `pdf-02-brand-signature.html` | **02 Brand Signature** — Full-bleed `#142D4F` navy header & footer + pure white reversed logo | `60px` / `52px` | High-profile client sharing & flagship reports |
 | `pdf-03-editorial-minimal.html` | **03 Editorial Minimal** — Right-placed logo, open 2-line footer with small ribbon mark | `58px` / `78px` | Research briefs, meeting summaries |
-| `pdf-04-blue-mist.html` | **04 Blue Mist** — Embeds `banner-blue-mist.png` in header + `#F7FBFF→#DCECFF` `4px` bottom bar | `76px` / `32px` | Visual continuity with PPT `B` & Email `B` |
-| `pdf-05-deep-blue.html` | **05 Deep Blue** — Embeds `banner-deep-blue.png` on `#142D4F` header + `#142D4F→#315F9E` `4px` bottom bar | `76px` / `32px` | Visual continuity with PPT `C` & Email `C` |
+| `pdf-04-blue-mist.html` | **04 Blue Mist** — Embeds `banner-blue-mist.png` in header + `#F7FBFF→#DCECFF` `4px` bottom bar | `76px` / `32px` | Visual continuity with Email `B` (Blue Mist) |
+| `pdf-05-deep-blue.html` | **05 Deep Blue** — Embeds `banner-deep-blue.png` on `#142D4F` header + `#142D4F→#315F9E` `4px` bottom bar | `76px` / `32px` | Visual continuity with Email `C` (Deep Blue) |
 
 ---
 
