@@ -37,6 +37,7 @@ description: 按 AlphaPai 设计规范创建和迭代可交互 HTML 界面原型
   - **ASCII / 点阵头像与轻渐变卡片**：Featured Data/Skills 使用 `15×15` 点阵微图标（含 `0.24` 透明度背景点阵）+ `155deg` 左上角超轻渐隐底；Featured Plugins 使用 `16:9` 柔雾淡彩渐变封面 + `48×48px` 透明底点阵标 + 浅蓝 `#EAF0F7` `Connect` 按钮；Marketplace 列表图标用 `40×40px`（`radius 10px`）柔色点阵方标；人物头像用圆形 `9×10` ASCII 点阵。
   - **What's New 入口与特性弹窗**：外层晴空蓝轻渐变胶囊（`See What's new ›` + 微弱白点阵星光）；弹窗视觉区适当加入低透明度、低饱和的真实自然光影底、同色系低对比点阵隐喻标与单焦点半透明白玻璃局部 UI（不塞整屏截图），底部统一居中标题 + `#1C1C1E` 执行黑胶囊按钮 + `4px → 11px` 品牌蓝伸长分页器。
   - **ASCII Logo 暗黑 Hero 动效**：纯黑 `#000` + WebGL 蓝紫侧向体积射线 + `30fps` 等宽字符流（`. / = 1 0 P A I`）12 秒 Logo ↔ 上升投研趋势折线双形态循环 + 左侧标题安全区衰减 + 鼠标轻排斥 + `prefers-reduced-motion` 静帧降级。
+  - **宣传片 / 发布页级 ASCII 氛围与编辑感排版**：浅色屏边缘极低透明度 ASCII 字符云 + 光标解码火花；暗夜情绪屏冷暖双色对撞或暖金半圆日出等 ASCII 密度隐喻；`[ SKILLS ]` 等方括号等宽眉标 + `Manrope` 与 `Source Serif 4 Italic` 关键词混排；深黑像素星尘滑块与明暗穿插 Bento 墙。
 
 ## PDF 排版流程
 
