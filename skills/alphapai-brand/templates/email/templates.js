@@ -7,7 +7,7 @@ const FOOTER = {
   zh: "这是由 AlphaPai 自动发送的邮件。请勿回复此邮件。",
 }
 const EMAIL_FONT = "Arial,Helvetica,'PingFang SC',sans-serif"
-const ASSET_BASE = "https://raw.githubusercontent.com/liaguo823-cmd/alphapai-brand-skill/main/assets"
+const ASSET_BASE = "https://raw.githubusercontent.com/liaguo823-cmd/alphapai-brand-skill/main/skills/alphapai-brand/assets"
 const BRAND_FONT = `${ASSET_BASE}/fonts/Manrope-Variable-Latin.woff2`
 const BRAND_BACKGROUND = `${ASSET_BASE}/banners/banner-classic-blue.png`
 const ASSISTANT_NOTICE = "This is a notification-only email. Do not reply. Continue the conversation in AlphaPai."

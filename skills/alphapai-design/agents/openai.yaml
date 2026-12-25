@@ -1,0 +1,4 @@
+interface:
+  display_name: "AlphaPai 设计与原型"
+  short_description: "按 AlphaPai 规范先画可交互界面原型，并支持 v6 研究报告 PDF 排版"
+  default_prompt: "请使用 $alphapai-design 按 AlphaPai 规范为我的需求先制作可交互原型；若是 PDF 报告，按 v6 规则排版。"
