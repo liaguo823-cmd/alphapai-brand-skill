@@ -15,11 +15,11 @@ Read the matching reference file **before** generating output:
 
 | Deliverable | Read First | Ready Templates & Assets |
 |---|---|---|
-| **Brand identity, logos, colors, banners** | `references/brand-identity.md` | `assets/logos/`, `assets/banners/`, `assets/fonts/` |
+| **Brand identity, logos, QR codes, colors, banners** | `references/brand-identity.md` | `assets/logos/`, `assets/qr/`, `assets/banners/`, `assets/fonts/` |
 | **Overseas PPT / Proposal Decks** | `references/ppt-template-guide.md` | `templates/ppt/AlphaPai-Brand-Template.pptx` (single official 6-slide master) |
 | **Overseas Research PDF Reports** | `references/pdf-report-guide.md` | `templates/pdf/pdf-scheme3-compact-shell.html`, `pdf-01..05-*.html`, `pdf-typography-v6-sample.pdf` |
 | **Overseas HTML Emails** | `references/email-template-guide.md` | `templates/email/templates.js`, `report-example.js`, `styles.css` |
-| **Web UI / App Prototypes** | `references/ui-design-system.md` | `assets/logos/`, `assets/fonts/Manrope-Variable-Latin.woff2` |
+| **Web UI / Generated HTML Websites** | `references/ui-design-system.md` | `templates/web/alphapai-web-footer.html`, `assets/logos/`, `assets/qr/`, `assets/fonts/Manrope-Variable-Latin.woff2` |
 | **Paste-in Prompt (ChatGPT / Claude Web)** | `references/quick-prompt.md` | Shareable single-page brand prompt |
 
 ## Non-Negotiable Brand Foundations
@@ -61,7 +61,7 @@ Read the matching reference file **before** generating output:
 - **PPT / Proposal**: Always use the **single official 6-slide template** `templates/ppt/AlphaPai-Brand-Template.pptx` (clone/duplicate its slides rather than inventing alternate PPT themes). `16:9` (`13.333 × 7.5 in` / `1280 × 720`), `Manrope Variable` integer scale (`96pt` closing, `48pt` cover title, `45pt` contents title, `30pt` slide title, `21pt` heading, `15pt` body `#46566C`, `12pt` caption & table). Dark navy (`#0C2249`) architectural cover/closing with left-to-right gradient wash (`#081A3B@94% → #102A58@69% → #2A66F6@16%`); interior slides use vertical white-to-ice-blue gradient (`#FFFFFF 0–15% → #F0F6FF 45% → #D6E7FF 100%`) with `#315F9E` solid table headers, `#FFFFFF@45%` cells, `0.75pt #BDD2EB` borders, bottom-left AlphaPai logo, and bottom-right `www.alphapai.ai`.
 - **PDF Research Report**: Use **A4 portrait** (`210 × 297 mm`), single-column, white `#FFFFFF` paper (never dark-mode full-bleed pages). Pair **Scheme 3 Ultra-Compact Header/Footer** (`44px/56px` header + `24px` footer from `templates/pdf/pdf-scheme3-compact-shell.html`) with **v6 typography** (`Manrope 700` H1–H4 `22/16/12.5/11pt`, `Source Serif 4` `10.5/16.5pt` body, `8.5/12pt` tables with `Manrope 600` `#EEF2F6` header and `Source Serif 4 400` `tnum` body). Keep neutral inks; do not auto-color numbers red/green.
 - **HTML Email**: `640px` max-width table layout with inline CSS. Choose `classic`, `mist`, `deep` (`176px` banner with matching image from `assets/banners/`, `#edf5ff` outer canvas, `10px` card radius), or `clean` (pure white `#FFFFFF`, `44px` avatar + `138px` wordmark). Use `.pw-table-chrome` inline styles for report tables (`#e4e4e7` frame, `#f4f5f6` uppercase `12/20px` header, `#ededf0` 1px inner dividers).
-- **Web UI**: Apply `references/ui-design-system.md` tokens (`--theme-blue-100`, `--pai-*`, explicit `px`). Use **black** (`#1C1C1E` / `#F2F2F2`) for final commit actions (`Save`, `Subscribe`, `Submit`, `Pay`) and **theme blue** (`#315F9E` / `#84A4CF`) strictly for active/selected/recommended/ongoing states (`Toggle ON`, send arrow, active tab, Pro card border).
+- **Web UI & Generated HTML Websites**: Apply `references/ui-design-system.md` tokens (`--theme-blue-100`, `--pai-*`, explicit `px`). Use **black** (`#1C1C1E` / `#F2F2F2`) for final commit actions (`Save`, `Subscribe`, `Submit`, `Pay`) and **theme blue** (`#315F9E` / `#84A4CF`) strictly for active/selected/recommended/ongoing states (`Toggle ON`, send arrow, active tab, Pro card border). For standalone generated HTML research/briefing websites, append the official bottom CTA & footer from `templates/web/alphapai-web-footer.html` (pale-blue rounded card `#F6F9FD → #ECF3FC` with `assets/qr/alphapai-qr-square.png`, `Go deeper with PaiWork ↗`, `Every brief raises the next question. Scan to ask it in AlphaPai, with answers you can trace to the source.`, right-aligned `alphapai-lockup-gradient.svg`, and bottom `Powered by AlphaPai Agent · Deeper Insights. Better Decisions.` / `alphapai.ai` bar).
 
 ## Common Mistakes (Avoid These)
 

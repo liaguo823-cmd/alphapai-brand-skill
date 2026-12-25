@@ -47,12 +47,14 @@ alphapai-brand/
 │   └── quick-prompt.md                    # 一键粘贴给任意 AI 的品牌提示词卡
 ├── assets/
 │   ├── logos/                             # 13 个官方原始矢量 SVG & PNG（浅底渐变、深底纯白反白、纯图形、纯字标、弥散双色、登录页标）
+│   ├── qr/                                # 官方二维码（带「Scan to open AlphaPai」卡片版 + 网页页脚专用方形纯码版）
 │   ├── banners/                           # 3 张官方背景主图（Classic 品牌蓝 / Blue Mist 弥散蓝 v5 / Deep Blue 深海蓝 v2）
 │   └── fonts/                             # 官方嵌入字体（Manrope 400/600/700 + Variable woff2、Source Serif 4 正文与表格专用 opsz:8.5 tnum）+ 开源协议
 └── templates/
     ├── ppt/                               # 唯一官方海外可编辑 PPTX 母版（AlphaPai-Brand-Template.pptx，6 页完整版式规范）
     ├── pdf/                               # 方案三超紧凑页眉页脚 HTML + 01~05 五版离线 HTML 模板 + v6 排版样张 PDF + 3× 静态页眉页脚 PNG
-    └── email/                             # 海外邮件渲染源码（templates.js / report-example.js / styles.css）
+    ├── email/                             # 海外邮件渲染源码（templates.js / report-example.js / styles.css）
+    └── web/                               # 生成式 HTML 网站官方底部 CTA & 页脚模板（alphapai-web-footer.html）
 ```
 
 ---

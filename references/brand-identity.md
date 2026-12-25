@@ -83,7 +83,17 @@ Always use the bundled original vector SVGs or PNGs—never redraw the crossing 
 
 ---
 
-## 4. Typography Matrix (Cross-Channel)
+## 4. Official QR Code Assets (`assets/qr/`) & Generated HTML Website Footer (`templates/web/`)
+
+| Asset | Purpose |
+|---|---|
+| `assets/qr/alphapai-qr-card.png` | Standalone official AlphaPai QR card with soft ice-blue rounded frame and `Scan to open AlphaPai` caption (use in posters, slide closings, or standalone share blocks). |
+| `assets/qr/alphapai-qr-square.png` | Clean square AlphaPai QR code with centered ribbon emblem (use inside the generated HTML website footer card or compact cards). |
+| `templates/web/alphapai-web-footer.html` | Ready-to-use generated HTML website footer: soft pale-blue rounded card (`#F6F9FD → #ECF3FC`, `16px` radius, `1px #E5EEF9` border) containing `96×96px` white QR container + `Go deeper with PaiWork ↗` (`20/28px` Bold `#172B47`, `#315F9E` arrow) + `Every brief raises the next question. Scan to ask it in AlphaPai, with answers you can trace to the source.` (`14/22px #6B7787`) + right-aligned `alphapai-lockup-gradient.svg` (`28px` height), followed by a bottom bar (`12/20px #768394`: left `Powered by AlphaPai Agent · Deeper Insights. Better Decisions.`, right `alphapai.ai`). |
+
+---
+
+## 5. Typography Matrix (Cross-Channel)
 
 | Channel | Primary Latin Font | CJK Fallback | Weights Used | Bundled Files (`assets/fonts/`) |
 |---|---|---|---|---|
